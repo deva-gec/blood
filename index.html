@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AP Blood Connect</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <
+    <!-- Main app content (hidden until Aadhaar is verified in this demo) -->
+    <div id="app-content" style="display: none">
+      <header class="header">
+        <div class="container header-inner">
+          <div class="logo">
+            <span class="logo-mark">🩸</span>
+            <span class="logo-text">AP Blood Connect</span>
+          </div>
+          <nav class="nav">
+            <a href="#about">About</a>
+            <a href="#donor-registration">Register Donor</a>
+            <a href="#hospitals">Hospitals</a>
+            <a href="#donor-history">Donor History</a>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="container hero-inner">
+            <div class="hero-text">
+              <h1>Blood Donation Network for Andhra Pradesh</h1>
+              <p>
+                Connect donors, hospitals, and patients across Andhra Pradesh state.
+                Track donations with photo proof and build a reliable, verified donor
+                network.
+              </p>
+              <div class="hero-actions">
+                <a href="#donor-registration" class="btn primary">Register as Donor</a>
+                <a href="#hospitals" class="btn outline">Find Hospitals</a>
+              </div>
+              <div class="hero-stats">
+                <div>
+                  <span id="stat-total-donors">0</span>
+                  <label>Registered Donors</label>
+                </div>
+                <div>
+                  <span id="stat-total-donations">0</span>
+                  <label>Total Donations (Logged)</label>
+                </div>
+                <div>
+                  <span>26</span>
+                  <label>Districts in Andhra Pradesh</label>
+                </div>
+              </div>
+            </div>
+            <div class="hero-card">
+              <h2>Live Donor Snapshot</h2>
+              <p class="muted">
+                Recently logged donations in Andhra Pradesh. Demo data is stored only
+                in your browser.
+              </p>
+              <div id="recent-donors" class="recent-donors"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="about" class="section">
+          <div class="container">
+            <h2>How the AP Blood Connect platform works</h2>
+            <div class="grid-3">
+              <div class="info-card">
+                <h3>1. Donor Registration</h3>
+                <p>
+                  Donors register with their blood group, location, and preferred
+                  hospital. A photo proof of each donation can be uploaded and stored.
+                </p>
+              </div>
+              <div class="info-card">
+                <h3>2. Hospital Network</h3>
+                <p>
+                  All participating hospitals in Andhra Pradesh can search and verify
+                  nearby donors, and log each donation with proof.
+                </p>
+              </div>
+              <div class="info-card">
+                <h3>3. Verified Donation History</h3>
+                <p>
+                  Every time a donor gives blood, their donation count is updated and
+                  photo proof is attached, building a trustworthy donation history.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="donor-registration" class="section section-alt">
+          <div class="container">
+            <h2>Donor Registration &amp; Donation Log</h2>
+            <p class="muted">
+              This is a front-end demo only. In a full system, this form would be
+              connected to a secure backend and hospital verification workflow.
+            </p>
+            <form id="donor-form" class="card form-card">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="donorName">Full Name</label>
+                  <input id="donorName" name="donorName" type="text" required />
+                </div>
+                <div class="form-group">
+                  <label for="bloodGroup">Blood Group</label>
+                  <select id="bloodGroup" name="bloodGroup" required>
+                    <option value="">Select</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="district">District (AP)</label>
+                  <select id="district" name="district" required>
+                    <option value="">Select district</option>
+                    <option>Anakapalli</option>
+                    <option>Anantapur</option>
+                    <option>Chittoor</option>
+                    <option>East Godavari</option>
+                    <option>Eluru</option>
+                    <option>Guntur</option>
+                    <option>Kadapa</option>
+                    <option>Krishna</option>
+                    <option>Kurnool</option>
+                    <option>Nandyal</option>
+                    <option>Nellore</option>
+                    <option>Prakasam</option>
+                    <option>Srikakulam</option>
+                    <option>Visakhapatnam</option>
+                    <option>Vizianagaram</option>
+                    <option>West Godavari</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="city">City / Town</label>
+                  <input id="city" name="city" type="text" required />
+                </div>
+                <div class="form-group">
+                  <label for="hospital">Hospital Name</label>
+                  <input
+                    id="hospital"
+                    name="hospital"
+                    type="text"
+                    list="hospitalList"
+                    required
+                  />
+                  <datalist id="hospitalList">
+                    <option value="Government General Hospital, Vijayawada"></option>
+                    <option value="King George Hospital, Visakhapatnam"></option>
+                    <option value="Guntur Government Hospital, Guntur"></option>
+                    <option value="SVRR Government General Hospital, Tirupati"></option>
+                    <option value="NRI General Hospital, Mangalagiri"></option>
+                  </datalist>
+                </div>
+                <div class="form-group">
+                  <label for="donationDate">Donation Date</label>
+                  <input id="donationDate" name="donationDate" type="date" required />
+                </div>
+                <div class="form-group">
+                  <label for="photoProof">Photo Proof (donation slip or photo)</label>
+                  <input
+                    id="photoProof"
+                    name="photoProof"
+                    type="file"
+                    accept="image/*"
+                    required
+                  />
+                  <small class="muted">
+                    Image is stored only in your browser in this demo.
+                  </small>
+                </div>
+                <div class="form-group">
+                  <label for="notes">Notes / Remarks</label>
+                  <textarea
+                    id="notes"
+                    name="notes"
+                    rows="2"
+                    placeholder="e.g. Emergency donation, regular donor, etc."
+                  ></textarea>
+                </div>
+              </div>
+              <button type="submit" class="btn primary full-width">
+                Save / Update Donor &amp; Log Donation
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <section id="hospitals" class="section">
+          <div class="container">
+            <h2>Hospitals in Andhra Pradesh</h2>
+            <div class="hospital-filters">
+              <input
+                type="text"
+                id="hospitalSearch"
+                placeholder="Search by hospital name or city..."
+              />
+              <select id="hospitalDistrictFilter">
+                <option value="">All districts</option>
+              </select>
+            </div>
+            <div id="hospitalListContainer" class="grid-3 hospital-grid"></div>
+          </div>
+        </section>
+
+        <section id="donor-history" class="section section-alt">
+          <div class="container">
+            <h2>Verified Donor History</h2>
+            <p class="muted">
+              Below is the list of donors saved in this browser, including how many
+              times they donated and last donation details with photo proof.
+            </p>
+            <div class="donor-filters">
+              <input
+                type="text"
+                id="donorSearch"
+                placeholder="Search donor by name, hospital, or city..."
+              />
+              <select id="bloodFilter">
+                <option value="">All blood groups</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+              </select>
+            </div>
+            <div id="donorList" class="donor-grid"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="container footer-inner">
+          <p>
+            Made for donors and hospitals in <strong>Andhra Pradesh</strong>. This is
+            a demo web interface — connect it to a secure backend for real-world use.
+          </p>
+          <p class="muted small">
+            Suggested backend stack: Node.js / Express or Django, with PostgreSQL and
+            hospital authentication to verify each donation.
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
+
+<meta<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    
+ name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AP Blood Connect</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    
+      <!-- Intro screen (new) -->
+      <div id="intro-screen" class="intro-screen">
+        <div class="intro-inner">
+          <div class="intro-logo">
+            <!-- use AP state emblem here -->
+            <img src="WhatsApp Image 2026-03-08 at 17.07.16.jpeg" alt="Andhra Pradesh Logo" />
+          </div>
+          <h1>Welcome to Andhra Pradesh Blood Bank App</h1>
+          <p>Connecting donors and hospitals across Andhra Pradesh.</p>
+    
+          <div class="intro-leaders">
+            <div class="leader-card">
+              <img src="WhatsApp Image 2026-03-08 at 17.08.51.jpeg" alt="N. Chandrababu Naidu" />
+              <span>N. Chandrababu Naidu</span>
+            </div>
+            <div class="leader-card">
+              <img src="WhatsApp Image 2026-03-08 at 17.07.15.jpeg" alt="Pawan Kalyan" />
+              <span>Pawan Kalyan</span>
+            </div>
+          </div>
+    
+          <form id="aadhaar-form" class="aadhaar-form">
+            <label for="aadhaar">Enter Aadhaar Number to continue</label>
+            <input
+              type="text"
+              id="aadhaar"
+              maxlength="12"
+              placeholder="12-digit Aadhaar"
+              required
+            />
+            <button type="submit" class="btn primary">Verify & Enter App</button>
+            <p class="muted small">
+              Demo only – this does not connect to real UIDAI servers.
+            </p>
+          </form>
+        </div>
+      </div>
+    
+      <!-- Main app (wrap your existing content inside this) -->
+      <div id="app-content" style="display:none;">
+        <!-- put your existing <header> ... <main> ... <footer> here -->
+      </div>
+    
+      <script src="app.js"></script>
+    </body>
+    <header class="header">
+      <div class="container header-inner">
+        <div class="logo">
+          <span class="logo-mark">🩸</span>
+          <span class="logo-text">AP Blood Connect</span>
+        </div>
+        <nav class="nav">
+          <a href="#about">About</a>
+          <a href="#donor-registration">Register Donor</a>
+          <a href="#hospitals">Hospitals</a>
+          <a href="#donor-history">Donor History</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-text">
+            <h1>Blood Donation Network for Andhra Pradesh</h1>
+            <p>
+              Connect donors, hospitals, and patients across Andhra Pradesh state.
+              Track donations with photo proof and build a reliable, verified donor
+              network.
+            </p>
+            <div class="hero-actions">
+              <a href="#donor-registration" class="btn primary">Register as Donor</a>
+              <a href="#hospitals" class="btn outline">Find Hospitals</a>
+            </div>
+            <div class="hero-stats">
+              <div>
+                <span id="stat-total-donors">0</span>
+                <label>Registered Donors</label>
+              </div>
+              <div>
+                <span id="stat-total-donations">0</span>
+                <label>Total Donations (Logged)</label>
+              </div>
+              <div>
+                <span>26</span>
+                <label>Districts in Andhra Pradesh</label>
+              </div>
+            </div>
+          </div>
+          <div class="hero-card">
+            <h2>Live Donor Snapshot</h2>
+            <p class="muted">
+              Recently logged donations in Andhra Pradesh. Demo data is stored only
+              in your browser.
+            </p>
+            <div id="recent-donors" class="recent-donors"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section">
+        <div class="container">
+          <h2>How the AP Blood Connect platform works</h2>
+          <div class="grid-3">
+            <div class="info-card">
+              <h3>1. Donor Registration</h3>
+              <p>
+                Donors register with their blood group, location, and preferred
+                hospital. A photo proof of each donation can be uploaded and stored.
+              </p>
+            </div>
+            <div class="info-card">
+              <h3>2. Hospital Network</h3>
+              <p>
+                All participating hospitals in Andhra Pradesh can search and verify
+                nearby donors, and log each donation with proof.
+              </p>
+            </div>
+            <div class="info-card">
+              <h3>3. Verified Donation History</h3>
+              <p>
+                Every time a donor gives blood, their donation count is updated and
+                photo proof is attached, building a trustworthy donation history.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="donor-registration" class="section section-alt">
+        <div class="container">
+          <h2>Donor Registration & Donation Log</h2>
+          <p class="muted">
+            This is a front-end demo only. In a full system, this form would be
+            connected to a secure backend and hospital verification workflow.
+          </p>
+          <form id="donor-form" class="card form-card">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="donorName">Full Name</label>
+                <input id="donorName" name="donorName" type="text" required />
+              </div>
+              <div class="form-group">
+                <label for="bloodGroup">Blood Group</label>
+                <select id="bloodGroup" name="bloodGroup" required>
+                  <option value="">Select</option>
+                  <option value="A+">A+</option>
+                  <option value="A-">A-</option>
+                  <option value="B+">B+</option>
+                  <option value="B-">B-</option>
+                  <option value="O+">O+</option>
+                  <option value="O-">O-</option>
+                  <option value="AB+">AB+</option>
+                  <option value="AB-">AB-</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="district">District (AP)</label>
+                <select id="district" name="district" required>
+                  <option value="">Select district</option>
+                  <option>Anakapalli</option>
+                  <option>Anantapur</option>
+                  <option>Chittoor</option>
+                  <option>East Godavari</option>
+                  <option>Eluru</option>
+                  <option>Guntur</option>
+                  <option>Kadapa</option>
+                  <option>Krishna</option>
+                  <option>Kurnool</option>
+                  <option>Nandyal</option>
+                  <option>Nellore</option>
+                  <option>Prakasam</option>
+                  <option>Srikakulam</option>
+                  <option>Visakhapatnam</option>
+                  <option>Vizianagaram</option>
+                  <option>West Godavari</option>
+                  <!-- Add more if you want -->
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="city">City / Town</label>
+                <input id="city" name="city" type="text" required />
+              </div>
+              <div class="form-group">
+                <label for="hospital">Hospital Name</label>
+                <input
+                  id="hospital"
+                  name="hospital"
+                  type="text"
+                  list="hospitalList"
+                  required
+                />
+                <datalist id="hospitalList">
+                  <option value="Government General Hospital, Vijayawada"></option>
+                  <option value="King George Hospital, Visakhapatnam"></option>
+                  <option value="Guntur Government Hospital, Guntur"></option>
+                  <option value="SVRR Government General Hospital, Tirupati"></option>
+                  <option value="NRI General Hospital, Mangalagiri"></option>
+                </datalist>
+              </div>
+              <div class="form-group">
+                <label for="donationDate">Donation Date</label>
+                <input id="donationDate" name="donationDate" type="date" required />
+              </div>
+              <div class="form-group">
+                <label for="photoProof">Photo Proof (donation slip or photo)</label>
+                <input
+                  id="photoProof"
+                  name="photoProof"
+                  type="file"
+                  accept="image/*"
+                  required
+                />
+                <small class="muted">
+                  Image is stored only in your browser in this demo.
+                </small>
+              </div>
+              <div class="form-group">
+                <label for="notes">Notes / Remarks</label>
+                <textarea
+                  id="notes"
+                  name="notes"
+                  rows="2"
+                  placeholder="e.g. Emergency donation, regular donor, etc."
+                ></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn primary full-width">
+              Save / Update Donor & Log Donation
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <section id="hospitals" class="section">
+        <div class="container">
+          <h2>Hospitals in Andhra Pradesh</h2>
+          <div class="hospital-filters">
+            <input
+              type="text"
+              id="hospitalSearch"
+              placeholder="Search by hospital name or city..."
+            />
+            <select id="hospitalDistrictFilter">
+              <option value="">All districts</option>
+            </select>
+          </div>
+          <div id="hospitalListContainer" class="grid-3 hospital-grid"></div>
+        </div>
+      </section>
+
+      <section id="donor-history" class="section section-alt">
+        <div class="container">
+          <h2>Verified Donor History</h2>
+          <p class="muted">
+            Below is the list of donors saved in this browser, including how many
+            times they donated and last donation details with photo proof.
+          </p>
+          <div class="donor-filters">
+            <input
+              type="text"
+              id="donorSearch"
+              placeholder="Search donor by name, hospital, or city..."
+            />
+            <select id="bloodFilter">
+              <option value="">All blood groups</option>
+              <option value="A+">A+</option>
+              <option value="A-">A-</option>
+              <option value="B+">B+</option>
+              <option value="B-">B-</option>
+              <option value="O+">O+</option>
+              <option value="O-">O-</option>
+              <option value="AB+">AB+</option>
+              <option value="AB-">AB-</option>
+            </select>
+          </div>
+          <div id="donorList" class="donor-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p>
+          Made for donors and hospitals in <strong>Andhra Pradesh</strong>. This is
+          a demo web interface — connect it to a secure backend for real-world use.
+        </p>
+        <p class="muted small">
+          Suggested backend stack: Node.js / Express or Django, with PostgreSQL and
+          hospital authentication to verify each donation.
+        </p>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
